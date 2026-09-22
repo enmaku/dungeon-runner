@@ -96,6 +96,8 @@ Thumbs.db
 .project
 .pydevproject
 .settings/
+.agents/
+skills-lock.json
 
 # VS Code — keep shared config if you add it; ignore user/workspace noise
 .vscode/*
