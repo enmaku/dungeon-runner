@@ -442,6 +442,33 @@ _Avoid_: Duplicating structural checks at verify; using structural pass as a sub
 At least one **gated promotion** plus a documented manual two-repo release path; **promotion gates** are guardrails inside that bar. PPO remains in the pipeline but is not required for a given promotion. Ingest is **live replay ingest** inside a **manual pipeline run**.
 _Avoid_: "pipeline complete" without a promoted model
 
+**Arena**:
+A continuously running competition among a population of varied policy networks, which play each other and fixed **rating anchors** under **web game engine** rules, and from whose results new candidates are trained and varied. A new source of **training runs** alongside **BC policy training** and **BC-anchored PPO policy training**, not a replacement for the replay pipeline.
+_Avoid_: "tournament" (a single bounded event); "gym"; conflating with **promotion gates**
+
+**Arena Elo**:
+The primary strength measure in the **arena**: an Elo rating per policy, derived from arena match results and kept comparable over time by **rating anchors**. Supersedes win rate vs **Randombot**, which is saturated. Agreement with human moves (**replay eval metrics**) is a diagnostic, not fitness. Kept separately per seat count; the **usual table size** rating is the headline. Each multi-seat **match** counts as the winner beating each other seat; losers are not compared with each other. Ratings never span **rules epochs**.
+_Avoid_: "score", "fitness" without saying which measure
+
+**Rating anchor**:
+A policy whose weights never change in the **arena** (e.g. **Randombot**, past **promoted versions**), used as a fixed reference so **arena Elo** does not drift.
+_Avoid_: "baseline" (overloaded with **BC baseline run**)
+
+**Arena champion**:
+The policy currently top of **arena Elo** among those eligible for **gated promotion** (exportable to the browser runtime). The arena may hold stronger policies that are not exportable; those are never champions.
+_Avoid_: "best model" without eligibility
+
+**Rules epoch**:
+The span of **arena** play under one pinned version of the **web game engine**. Bumping the pin starts a new epoch; **arena Elo** from different epochs is never mixed.
+_Avoid_: "season"; comparing ratings across engine versions
+
+**Observation encoding**:
+How a game state is presented to a policy network (e.g. the current flat vector, per-card tokens, move history). Varies across the **arena** population along with architecture; a policy is only eligible as **arena champion** if its encoding also exists in the browser runtime.
+_Avoid_: "features", "input format" used loosely
+
+**Usual table size**:
+Three seats: the table size the maintainer plays most, weighted most heavily when comparing policies across 2–4 seat **matches**.
+
 ## Relationships
 
 - A **completed match replay** is ingested raw, then verified, then yields many **derived training rows**
